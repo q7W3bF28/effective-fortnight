@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>漫画图片转PDF工具 - 青圣出品</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-book-open"></i> 漫画图片转PDF工具</h1>
+      <p class="subtitle">专为漫画阅读优化的专业转换工具</p>
+    </header>
+
+    <section class="upload-section">
+      <h2><i class="fas fa-upload"></i> 上传漫画图片</h2>
+      <div class="upload-area" id="upload-area">
+        <input type="file" id="image-upload" multiple accept="image/*" />
+        <div class="upload-content">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <h3>拖拽漫画图片到此处上传</h3>
+          <p>或点击选择图片文件</p>
+          <div class="upload-tips">
+            <p><i class="fas fa-info-circle"></i> 支持所有常见图片格式</p>
+            <p><i class="fas fa-lightbulb"></i> 建议使用有序文件名（如: 第01话_01.jpg）</p>
+          </div>
+        </div>
+      </div>
+      <div class="upload-actions">
+        <button id="auto-sort"><i class="fas fa-sort-alpha-down"></i> 智能排序</button>
+        <button id="reverse-order"><i class="fas fa-exchange-alt"></i> 反转顺序</button>
+        <button id="clear-all"><i class="fas fa-trash-alt"></i> 清空所有</button>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2><i class="fas fa-images"></i> 图片预览与顺序管理</h2>
+      <div class="order-alert" id="order-alert" style="display: none;">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>图片文件名未按顺序排列，请调整顺序或重命名文件名！</span>
+        <button id="fix-order">智能修正</button>
+      </div>
+      <div class="image-preview-area" id="image-preview-area">
+        <div class="empty-state" id="empty-state">
+          <i class="fas fa-image"></i>
+          <p>尚未上传任何图片</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2><i class="fas fa-cog"></i> PDF输出设置</h2>
+      <div class="settings-grid">
+        <label>页面大小：
+          <select id="page-size">
+            <option value="a4">A4</option>
+            <option value="a3">A3</option>
+            <option value="a5">A5</option>
+            <option value="letter">Letter</option>
+            <option value="comic" selected>漫画标准</option>
+          </select>
+        </label>
+        <label>页边距：<input type="range" id="margin-range" min="0" max="50" value="10" /><span id="margin-value">10</span>mm</label>
+        <label>方向：
+          <select id="orientation">
+            <option value="auto" selected>自动</option>
+            <option value="portrait">纵向</option>
+            <option value="landscape">横向</option>
+          </select>
+        </label>
+        <label>图片适配：
+          <select id="image-fit">
+            <option value="contain" selected>适应页面</option>
+            <option value="cover">填充页面</option>
+            <option value="fill">拉伸填充</option>
+            <option value="original">原始大小</option>
+          </select>
+        </label>
+        <label>质量：<input type="range" id="quality-range" min="50" max="100" value="95" /><span id="quality-value">95</span>%</label>
+        <label>文件名：<input type="text" id="filename" value="漫画" /></label>
+      </div>
+      <div class="action-buttons">
+        <button id="generate-preview"><i class="fas fa-eye"></i> 预览</button>
+        <button id="generate-pdf" class="btn-success"><i class="fas fa-file-pdf"></i> 生成PDF</button>
+      </div>
+    </section>
+
+    <section class="pdf-section" id="pdf-section" style="display: none;">
+      <h2><i class="fas fa-file-pdf"></i> PDF预览</h2>
+      <div id="pdf-preview"></div>
+      <button id="close-preview">关闭预览</button>
+    </section>
+
+    <footer class="footer">
+      <p>青圣出品，必属精品 | 专为漫画爱好者打造</p>
+      <p><a href="mailto:Y7TkQmhhUlcEtldu@outlook.com">问题反馈</a></p>
+    </footer>
+  </div>
+
+  <div class="progress-container" id="progress-container" style="display: none;">
+    <div class="progress-content">
+      <i class="fas fa-spinner fa-spin"></i>
+      <h3>正在生成PDF...</h3>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p id="progress-text">0%</p>
+      <button id="cancel-process">取消</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
